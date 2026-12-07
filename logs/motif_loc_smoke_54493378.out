@@ -1,0 +1,105 @@
+saved chunk_000000_000016.npz (16/384)
+saved chunk_000016_000032.npz (32/384)
+saved chunk_000032_000048.npz (48/384)
+saved chunk_000048_000064.npz (64/384)
+saved chunk_000064_000080.npz (80/384)
+saved chunk_000080_000096.npz (96/384)
+saved chunk_000096_000112.npz (112/384)
+saved chunk_000112_000128.npz (128/384)
+saved chunk_000128_000144.npz (144/384)
+saved chunk_000144_000160.npz (160/384)
+saved chunk_000160_000176.npz (176/384)
+saved chunk_000176_000192.npz (192/384)
+saved chunk_000192_000208.npz (208/384)
+saved chunk_000208_000224.npz (224/384)
+saved chunk_000224_000240.npz (240/384)
+saved chunk_000240_000256.npz (256/384)
+saved chunk_000256_000272.npz (272/384)
+saved chunk_000272_000288.npz (288/384)
+saved chunk_000288_000304.npz (304/384)
+saved chunk_000304_000320.npz (320/384)
+saved chunk_000320_000336.npz (336/384)
+saved chunk_000336_000352.npz (352/384)
+saved chunk_000352_000368.npz (368/384)
+saved chunk_000368_000384.npz (384/384)
+[ 0] main_conv_0        presence=1.000 selectivity=1.000 mutant_rej=1.000 k95=1 spread=23bp
+[ 1] main_conv_0_relu   presence=1.000 selectivity=0.911 mutant_rej=0.691 k95=1 spread=25bp
+[ 2] main_dil_conv_1    presence=1.000 selectivity=1.000 mutant_rej=0.988 k95=32 spread=29bp
+[ 3] main_add_1         presence=1.000 selectivity=1.000 mutant_rej=1.000 k95=1 spread=25bp
+[ 4] main_add_1_relu    presence=0.931 selectivity=0.844 mutant_rej=0.614 k95=1 spread=26bp
+[ 5] main_dil_conv_2    presence=1.000 selectivity=1.000 mutant_rej=1.000 k95=1 spread=21bp
+[ 6] main_add_2         presence=1.000 selectivity=1.000 mutant_rej=1.000 k95=32 spread=25bp
+[ 7] main_add_2_relu    presence=1.000 selectivity=1.000 mutant_rej=0.938 k95=1 spread=28bp
+[ 8] main_dil_conv_3    presence=1.000 selectivity=1.000 mutant_rej=0.988 k95=1 spread=26bp
+[ 9] main_add_3         presence=1.000 selectivity=1.000 mutant_rej=1.000 k95=1 spread=30bp
+[10] main_add_3_relu    presence=0.715 selectivity=0.689 mutant_rej=0.750 k95=1 spread=28bp
+[11] main_dil_conv_4    presence=1.000 selectivity=1.000 mutant_rej=0.981 k95=1 spread=31bp
+[12] main_add_4         presence=1.000 selectivity=1.000 mutant_rej=1.000 k95=1 spread=33bp
+[13] main_add_4_relu    presence=1.000 selectivity=1.000 mutant_rej=1.000 k95=1 spread=27bp
+[14] main_dil_conv_5    presence=1.000 selectivity=1.000 mutant_rej=0.994 k95=2 spread=23bp
+[15] main_add_5         presence=1.000 selectivity=1.000 mutant_rej=1.000 k95=1 spread=32bp
+[16] main_add_5_relu    presence=1.000 selectivity=1.000 mutant_rej=0.988 k95=1 spread=32bp
+[17] main_dil_conv_6    presence=1.000 selectivity=0.978 mutant_rej=0.994 k95=1 spread=28bp
+[18] main_add_6         presence=1.000 selectivity=1.000 mutant_rej=1.000 k95=4 spread=30bp
+[19] main_add_6_relu    presence=1.000 selectivity=0.956 mutant_rej=0.981 k95=2 spread=32bp
+[20] main_dil_conv_7    presence=1.000 selectivity=0.956 mutant_rej=0.988 k95=1 spread=18bp
+[21] main_add_7         presence=1.000 selectivity=1.000 mutant_rej=0.994 k95=1 spread=28bp
+[22] main_add_7_relu    presence=0.847 selectivity=0.733 mutant_rej=0.725 k95=1 spread=30bp
+[23] main_dil_conv_8    presence=1.000 selectivity=0.956 mutant_rej=0.981 k95=2 spread=30bp
+[24] main_add_8         presence=1.000 selectivity=1.000 mutant_rej=0.988 k95=4 spread=30bp
+[25] main_add_8_relu    presence=0.861 selectivity=0.844 mutant_rej=0.802 k95=1 spread=31bp
+saved chunk_000000_000016.npz (16/456)
+saved chunk_000016_000032.npz (32/456)
+saved chunk_000032_000048.npz (48/456)
+saved chunk_000048_000064.npz (64/456)
+saved chunk_000064_000080.npz (80/456)
+saved chunk_000080_000096.npz (96/456)
+saved chunk_000096_000112.npz (112/456)
+saved chunk_000112_000128.npz (128/456)
+saved chunk_000128_000144.npz (144/456)
+saved chunk_000144_000160.npz (160/456)
+saved chunk_000160_000176.npz (176/456)
+saved chunk_000176_000192.npz (192/456)
+saved chunk_000192_000208.npz (208/456)
+saved chunk_000208_000224.npz (224/456)
+saved chunk_000224_000240.npz (240/456)
+saved chunk_000240_000256.npz (256/456)
+saved chunk_000256_000272.npz (272/456)
+saved chunk_000272_000288.npz (288/456)
+saved chunk_000288_000304.npz (304/456)
+saved chunk_000304_000320.npz (320/456)
+saved chunk_000320_000336.npz (336/456)
+saved chunk_000336_000352.npz (352/456)
+saved chunk_000352_000368.npz (368/456)
+saved chunk_000368_000384.npz (384/456)
+saved chunk_000384_000400.npz (400/456)
+saved chunk_000400_000416.npz (416/456)
+saved chunk_000416_000432.npz (432/456)
+saved chunk_000432_000448.npz (448/456)
+saved chunk_000448_000456.npz (456/456)
+[ 0] main_conv_0        presence=1.000 selectivity=1.000 mutant_rej=0.931 k95=1 spread=27bp
+[ 1] main_conv_0_relu   presence=0.736 selectivity=0.622 mutant_rej=0.611 k95=2 spread=27bp
+[ 2] main_dil_conv_1    presence=1.000 selectivity=1.000 mutant_rej=0.977 k95=16 spread=28bp
+[ 3] main_add_1         presence=1.000 selectivity=1.000 mutant_rej=0.954 k95=4 spread=27bp
+[ 4] main_add_1_relu    presence=0.757 selectivity=0.767 mutant_rej=0.639 k95=1 spread=29bp
+[ 5] main_dil_conv_2    presence=1.000 selectivity=1.000 mutant_rej=0.935 k95=16 spread=33bp
+[ 6] main_add_2         presence=1.000 selectivity=1.000 mutant_rej=0.963 k95=8 spread=31bp
+[ 7] main_add_2_relu    presence=1.000 selectivity=1.000 mutant_rej=0.907 k95=1 spread=31bp
+[ 8] main_dil_conv_3    presence=1.000 selectivity=1.000 mutant_rej=0.921 k95=1 spread=33bp
+[ 9] main_add_3         presence=1.000 selectivity=1.000 mutant_rej=0.921 k95=1 spread=33bp
+[10] main_add_3_relu    presence=0.958 selectivity=0.889 mutant_rej=0.782 k95=1 spread=29bp
+[11] main_dil_conv_4    presence=1.000 selectivity=1.000 mutant_rej=0.829 k95=1 spread=32bp
+[12] main_add_4         presence=1.000 selectivity=1.000 mutant_rej=0.912 k95=1 spread=31bp
+[13] main_add_4_relu    presence=1.000 selectivity=0.889 mutant_rej=0.745 k95=1 spread=33bp
+[14] main_dil_conv_5    presence=1.000 selectivity=1.000 mutant_rej=0.819 k95=32 spread=32bp
+[15] main_add_5         presence=1.000 selectivity=1.000 mutant_rej=0.880 k95=2 spread=31bp
+[16] main_add_5_relu    presence=0.611 selectivity=0.867 mutant_rej=0.644 k95=1 spread=32bp
+[17] main_dil_conv_6    presence=1.000 selectivity=0.933 mutant_rej=0.880 k95=1 spread=12bp
+[18] main_add_6         presence=1.000 selectivity=1.000 mutant_rej=0.880 k95=1 spread=31bp
+[19] main_add_6_relu    presence=0.972 selectivity=0.978 mutant_rej=0.810 k95=1 spread=32bp
+[20] main_dil_conv_7    presence=1.000 selectivity=0.911 mutant_rej=0.856 k95=2 spread=14bp
+[21] main_add_7         presence=1.000 selectivity=0.978 mutant_rej=0.880 k95=2 spread=31bp
+[22] main_add_7_relu    presence=1.000 selectivity=0.933 mutant_rej=0.875 k95=1 spread=12bp
+[23] main_dil_conv_8    presence=1.000 selectivity=0.956 mutant_rej=0.894 k95=1 spread=23bp
+[24] main_add_8         presence=1.000 selectivity=1.000 mutant_rej=0.880 k95=1 spread=28bp
+[25] main_add_8_relu    presence=1.000 selectivity=1.000 mutant_rej=0.852 k95=1 spread=30bp

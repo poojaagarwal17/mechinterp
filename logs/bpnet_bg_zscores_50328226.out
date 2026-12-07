@@ -1,0 +1,10 @@
+Loading old BPNet
+Scoring conv_add
+Loading new BPNet
+Scoring pre_relu_conv_add
+Scoring post_relu
+    model          analysis  max_abs_z_sd_plus_1e_6  min_background_sd  median_background_sd  channels_sd_le_1e_5  channels_sd_exactly_zero
+old BPNet          conv_add            10081.262771           0.000000              0.016338                  332                       332
+new BPNet pre_relu_conv_add                3.449881           0.022982              0.144895                    0                         0
+new BPNet         post_relu            76437.344363           0.000000              0.036426                   52                        52
+Wrote results/bpnet_background_normalized_zscores_controls100

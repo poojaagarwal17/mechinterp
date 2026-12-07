@@ -1,0 +1,17 @@
+Lmod Warning:
+-------------------------------------------------------------------------------
+The following dependent module(s) are not currently loaded:
+py-numpy/1.20.3_py39 (required by: py-tensorflow/2.10.0_py39)
+-------------------------------------------------------------------------------
+
+
+
+2026-12-02 17:32:18.551536: E tensorflow/stream_executor/cuda/cuda_blas.cc:2981] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+Traceback (most recent call last):
+  File "/scratch/users/poojaa/interpretability/run_motif_localization.py", line 327, in <module>
+    main()
+  File "/scratch/users/poojaa/interpretability/run_motif_localization.py", line 321, in main
+    extraction(args)
+  File "/scratch/users/poojaa/interpretability/run_motif_localization.py", line 109, in extraction
+    controls = build_controls(args.n_scrambles)
+TypeError: build_controls() missing 1 required positional argument: 'seed'

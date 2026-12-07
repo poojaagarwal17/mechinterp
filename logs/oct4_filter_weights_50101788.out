@@ -1,0 +1,3 @@
+Loading bpnet.model.h5 and extracting conv1d_1
+Loading models/oct4_encsr392dga/ENCSR392DGA_split000 and extracting main_conv_0
+Wrote aligned raw-weight figures to results/oct4_selected_filter_correlations

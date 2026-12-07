@@ -1,0 +1,8 @@
+Lmod Warning:
+-------------------------------------------------------------------------------
+The following dependent module(s) are not currently loaded:
+py-numpy/1.20.3_py39 (required by: py-tensorflow/2.10.0_py39)
+-------------------------------------------------------------------------------
+
+
+

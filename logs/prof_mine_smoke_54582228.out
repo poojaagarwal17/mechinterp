@@ -1,0 +1,34 @@
+loci: 200 (from data/ENCSR000DLZ_MYC_IDR_peaks.bed.gz)
+  extracted 32/200
+  extracted 64/200
+  extracted 96/200
+  extracted 128/200
+  extracted 160/200
+  extracted 192/200
+  extracted 200/200
+  main_conv_0        rsa_profile=0.041 rsa_seq=0.482 partial_profile=0.078
+  main_conv_0_relu   rsa_profile=0.058 rsa_seq=0.454 partial_profile=0.095
+  main_dil_conv_1    rsa_profile=0.042 rsa_seq=0.451 partial_profile=0.076
+  main_add_1         rsa_profile=0.043 rsa_seq=0.479 partial_profile=0.081
+  main_add_1_relu    rsa_profile=0.075 rsa_seq=0.438 partial_profile=0.111
+  main_dil_conv_2    rsa_profile=0.054 rsa_seq=0.459 partial_profile=0.090
+  main_add_2         rsa_profile=0.050 rsa_seq=0.469 partial_profile=0.087
+  main_add_2_relu    rsa_profile=0.098 rsa_seq=0.401 partial_profile=0.132
+  main_dil_conv_3    rsa_profile=0.078 rsa_seq=0.402 partial_profile=0.111
+  main_add_3         rsa_profile=0.064 rsa_seq=0.445 partial_profile=0.100
+  main_add_3_relu    rsa_profile=0.127 rsa_seq=0.363 partial_profile=0.159
+  main_dil_conv_4    rsa_profile=0.093 rsa_seq=0.404 partial_profile=0.127
+  main_add_4         rsa_profile=0.091 rsa_seq=0.413 partial_profile=0.126
+  main_add_4_relu    rsa_profile=0.164 rsa_seq=0.335 partial_profile=0.195
+  main_dil_conv_5    rsa_profile=0.152 rsa_seq=0.367 partial_profile=0.187
+  main_add_5         rsa_profile=0.137 rsa_seq=0.374 partial_profile=0.171
+  main_add_5_relu    rsa_profile=0.204 rsa_seq=0.312 partial_profile=0.233
+  main_dil_conv_6    rsa_profile=0.208 rsa_seq=0.324 partial_profile=0.240
+  main_add_6         rsa_profile=0.173 rsa_seq=0.352 partial_profile=0.207
+  main_add_6_relu    rsa_profile=0.205 rsa_seq=0.321 partial_profile=0.236
+  main_dil_conv_7    rsa_profile=0.221 rsa_seq=0.282 partial_profile=0.247
+  main_add_7         rsa_profile=0.193 rsa_seq=0.314 partial_profile=0.223
+  main_add_7_relu    rsa_profile=0.216 rsa_seq=0.313 partial_profile=0.246
+  main_dil_conv_8    rsa_profile=0.224 rsa_seq=0.239 partial_profile=0.245
+  main_add_8         rsa_profile=0.196 rsa_seq=0.250 partial_profile=0.217
+  main_add_8_relu    rsa_profile=0.178 rsa_seq=0.268 partial_profile=0.201

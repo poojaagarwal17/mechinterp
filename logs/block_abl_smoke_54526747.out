@@ -1,0 +1,22 @@
+[MYC] 2 backgrounds, motif CACGTG, input len 2114, 26 readout layers
+[MYC] counts motif=1.5274 bg=1.5503 gain=-0.0229
+[MYC] main_conv_0      counts_frac=+5.991 [-6.966,+18.948] profile_frac=+0.906 max_downstream_infl=+1.000
+[MYC] main_dil_conv_1  counts_frac=+4.095 [-3.985,+12.176] profile_frac=+1.077 max_downstream_infl=+1.000
+[MYC] main_dil_conv_2  counts_frac=+2.409 [-4.218,+9.036] profile_frac=+1.112 max_downstream_infl=+1.000
+[MYC] main_dil_conv_3  counts_frac=+2.691 [-2.964,+8.346] profile_frac=+0.897 max_downstream_infl=+1.000
+[MYC] main_dil_conv_4  counts_frac=+2.531 [-1.890,+6.952] profile_frac=+0.812 max_downstream_infl=+1.000
+[MYC] main_dil_conv_5  counts_frac=+2.556 [-2.915,+8.027] profile_frac=+0.904 max_downstream_infl=+1.000
+[MYC] main_dil_conv_6  counts_frac=+2.941 [-2.879,+8.762] profile_frac=+0.861 max_downstream_infl=+1.000
+[MYC] main_dil_conv_7  counts_frac=+2.490 [-2.328,+7.308] profile_frac=+0.348 max_downstream_infl=+1.000
+[MYC] main_dil_conv_8  counts_frac=+2.059 [+1.916,+2.203] profile_frac=-0.193 max_downstream_infl=+1.000
+[OCT4] 2 backgrounds, motif ATGCAAAT, input len 2114, 26 readout layers
+[OCT4] counts motif=2.5668 bg=2.1735 gain=0.3933
+[OCT4] main_conv_0      counts_frac=+2.789 [+2.478,+3.100] profile_frac=+1.173 max_downstream_infl=+1.000
+[OCT4] main_dil_conv_1  counts_frac=+1.957 [+1.654,+2.260] profile_frac=+1.136 max_downstream_infl=+1.000
+[OCT4] main_dil_conv_2  counts_frac=+1.652 [+1.501,+1.803] profile_frac=+0.900 max_downstream_infl=+1.000
+[OCT4] main_dil_conv_3  counts_frac=+1.500 [+1.195,+1.804] profile_frac=+0.937 max_downstream_infl=+1.000
+[OCT4] main_dil_conv_4  counts_frac=+1.214 [+0.976,+1.451] profile_frac=+0.811 max_downstream_infl=+1.000
+[OCT4] main_dil_conv_5  counts_frac=+1.122 [+0.923,+1.320] profile_frac=+0.755 max_downstream_infl=+1.000
+[OCT4] main_dil_conv_6  counts_frac=+1.082 [+0.926,+1.238] profile_frac=+0.729 max_downstream_infl=+1.000
+[OCT4] main_dil_conv_7  counts_frac=+0.802 [+0.718,+0.886] profile_frac=+0.650 max_downstream_infl=+1.000
+[OCT4] main_dil_conv_8  counts_frac=+0.744 [+0.636,+0.852] profile_frac=+0.160 max_downstream_infl=+1.000

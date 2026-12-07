@@ -1,0 +1,10 @@
+[A] main_dil_conv_7 top5     profile_change=0.0068
+[A] main_dil_conv_7 bottom5  profile_change=0.0024
+[A] main_dil_conv_7 random5  profile_change=0.0116
+[A] main_add_8_relu top5     profile_change=0.2925
+[A] main_add_8_relu bottom5  profile_change=0.0011
+[A] main_add_8_relu random5  profile_change=0.0294
+[B] motif counts gain (no ablation) = 0.2465
+[B] conv_0 top5     motif_counts_removed=-0.962 motif_profile_change=0.2791
+[B] conv_0 bottom5  motif_counts_removed=+0.361 motif_profile_change=0.0607
+[B] conv_0 random5  motif_counts_removed=-0.531 motif_profile_change=0.0853

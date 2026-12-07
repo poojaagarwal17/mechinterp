@@ -1,0 +1,90 @@
+loci: 2000 (from data/ENCSR000DLZ_MYC_IDR_peaks.bed.gz)
+  extracted 32/2000
+  extracted 64/2000
+  extracted 96/2000
+  extracted 128/2000
+  extracted 160/2000
+  extracted 192/2000
+  extracted 224/2000
+  extracted 256/2000
+  extracted 288/2000
+  extracted 320/2000
+  extracted 352/2000
+  extracted 384/2000
+  extracted 416/2000
+  extracted 448/2000
+  extracted 480/2000
+  extracted 512/2000
+  extracted 544/2000
+  extracted 576/2000
+  extracted 608/2000
+  extracted 640/2000
+  extracted 672/2000
+  extracted 704/2000
+  extracted 736/2000
+  extracted 768/2000
+  extracted 800/2000
+  extracted 832/2000
+  extracted 864/2000
+  extracted 896/2000
+  extracted 928/2000
+  extracted 960/2000
+  extracted 992/2000
+  extracted 1024/2000
+  extracted 1056/2000
+  extracted 1088/2000
+  extracted 1120/2000
+  extracted 1152/2000
+  extracted 1184/2000
+  extracted 1216/2000
+  extracted 1248/2000
+  extracted 1280/2000
+  extracted 1312/2000
+  extracted 1344/2000
+  extracted 1376/2000
+  extracted 1408/2000
+  extracted 1440/2000
+  extracted 1472/2000
+  extracted 1504/2000
+  extracted 1536/2000
+  extracted 1568/2000
+  extracted 1600/2000
+  extracted 1632/2000
+  extracted 1664/2000
+  extracted 1696/2000
+  extracted 1728/2000
+  extracted 1760/2000
+  extracted 1792/2000
+  extracted 1824/2000
+  extracted 1856/2000
+  extracted 1888/2000
+  extracted 1920/2000
+  extracted 1952/2000
+  extracted 1984/2000
+  extracted 2000/2000
+  main_conv_0        rsa_profile=0.042 rsa_seq=0.481 partial_profile=0.074
+  main_conv_0_relu   rsa_profile=0.060 rsa_seq=0.453 partial_profile=0.091
+  main_dil_conv_1    rsa_profile=0.050 rsa_seq=0.449 partial_profile=0.079
+  main_add_1         rsa_profile=0.047 rsa_seq=0.478 partial_profile=0.079
+  main_add_1_relu    rsa_profile=0.074 rsa_seq=0.435 partial_profile=0.105
+  main_dil_conv_2    rsa_profile=0.059 rsa_seq=0.452 partial_profile=0.090
+  main_add_2         rsa_profile=0.055 rsa_seq=0.467 partial_profile=0.087
+  main_add_2_relu    rsa_profile=0.098 rsa_seq=0.401 partial_profile=0.127
+  main_dil_conv_3    rsa_profile=0.085 rsa_seq=0.394 partial_profile=0.113
+  main_add_3         rsa_profile=0.072 rsa_seq=0.440 partial_profile=0.103
+  main_add_3_relu    rsa_profile=0.129 rsa_seq=0.362 partial_profile=0.157
+  main_dil_conv_4    rsa_profile=0.099 rsa_seq=0.394 partial_profile=0.128
+  main_add_4         rsa_profile=0.099 rsa_seq=0.407 partial_profile=0.129
+  main_add_4_relu    rsa_profile=0.166 rsa_seq=0.337 partial_profile=0.193
+  main_dil_conv_5    rsa_profile=0.160 rsa_seq=0.362 partial_profile=0.190
+  main_add_5         rsa_profile=0.143 rsa_seq=0.370 partial_profile=0.172
+  main_add_5_relu    rsa_profile=0.204 rsa_seq=0.314 partial_profile=0.231
+  main_dil_conv_6    rsa_profile=0.213 rsa_seq=0.322 partial_profile=0.241
+  main_add_6         rsa_profile=0.180 rsa_seq=0.349 partial_profile=0.210
+  main_add_6_relu    rsa_profile=0.211 rsa_seq=0.319 partial_profile=0.238
+  main_dil_conv_7    rsa_profile=0.228 rsa_seq=0.281 partial_profile=0.251
+  main_add_7         rsa_profile=0.200 rsa_seq=0.312 partial_profile=0.226
+  main_add_7_relu    rsa_profile=0.224 rsa_seq=0.307 partial_profile=0.251
+  main_dil_conv_8    rsa_profile=0.223 rsa_seq=0.244 partial_profile=0.242
+  main_add_8         rsa_profile=0.192 rsa_seq=0.266 partial_profile=0.212
+  main_add_8_relu    rsa_profile=0.175 rsa_seq=0.279 partial_profile=0.196

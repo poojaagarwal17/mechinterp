@@ -1,0 +1,9 @@
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8)
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8)
+warning  libmamba Security Warning: This transaction includes executing package scripts (pre/post-link/unlink) if present. These scripts can contain arbitrary code. Please ensure you trust the package sources.
+warning  libmamba Security Warning: This transaction includes executing package scripts (pre/post-link/unlink) if present. These scripts can contain arbitrary code. Please ensure you trust the package sources.
+error    libmamba Unexpected error while linking package 'python': filesystem error: cannot copy: No space left on device [/scratch/groups/akundaje/poojaa/conda_pkgs/https/conda.anaconda.org/conda-forge/linux-64/python-3.7.12-hf930737_100_cpython/lib/python3.7/encodings/cp874.py] [/home/groups/akundaje/poojaa/envs/bpnet/lib/python3.7/encodings/cp874.py]
+critical libmamba Transaction cancelled while linking package 'python' (hf930737_100_cpython).
+    filesystem error: cannot copy: No space left on device [/scratch/groups/akundaje/poojaa/conda_pkgs/https/conda.anaconda.org/conda-forge/linux-64/python-3.7.12-hf930737_100_cpython/lib/python3.7/encodings/cp874.py] [/home/groups/akundaje/poojaa/envs/bpnet/lib/python3.7/encodings/cp874.py]
+    All changes from this transaction have been rolled back.

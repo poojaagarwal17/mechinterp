@@ -1,0 +1,22 @@
+#!/bin/bash
+#SBATCH --job-name=motif_loc
+#SBATCH --partition=akundaje,owners,normal
+#SBATCH --time=01:30:00
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=32G
+#SBATCH --output=logs/motif_loc_%j.out
+#SBATCH --error=logs/motif_loc_%j.err
+set -euo pipefail
+ml --force purge
+ml load devel math
+ml load python/3.9.0 py-jupyter/1.0.0_py39 py-tensorflow/2.10.0_py39 py-scikit-learn/1.3.2_py39
+source /home/users/poojaa/venvs/bpnet/bin/activate
+export MPLBACKEND=Agg
+
+python run_motif_localization.py all --cognate MYC \
+  --model models/encode_bpnet/ENCSR000DLZ_ENCSR490UCL/extracted/fold_0/saved_model/ENCSR000DLZ_split000 \
+  --out results/motif_localization_myc
+
+python run_motif_localization.py all --cognate OCT4 \
+  --model models/oct4_encsr392dga/ENCSR392DGA_split000 \
+  --out results/motif_localization_oct4_new

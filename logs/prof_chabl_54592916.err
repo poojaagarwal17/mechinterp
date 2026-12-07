@@ -1,0 +1,13 @@
+Lmod Warning:
+-------------------------------------------------------------------------------
+The following dependent module(s) are not currently loaded:
+py-numpy/1.20.3_py39 (required by: py-tensorflow/2.10.0_py39)
+-------------------------------------------------------------------------------
+
+
+
+2026-12-03 14:26:10.729803: E tensorflow/stream_executor/cuda/cuda_blas.cc:2981] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+WARNING:tensorflow:SavedModel saved prior to TF 2.5 detected when loading Keras model. Please ensure that you are saving the model with model.save() or tf.keras.models.save_model(), *NOT* tf.saved_model.save(). To confirm, there should be a file named "keras_metadata.pb" in the SavedModel directory.
+/share/software/user/open/py-tensorflow/2.10.0_py39/lib/python3.9/site-packages/keras/layers/core/lambda_layer.py:327: UserWarning: bpnet.model.arch is not loaded, but a Lambda layer uses it. It may cause errors.
+  function = cls._parse_function_from_config(
+[2026-12-03T14:27:19.236] error: *** JOB 54592916 ON sh02-02n29 CANCELLED AT 2026-12-03T14:27:19 DUE to SIGNAL Terminated ***

@@ -1,0 +1,21 @@
+Lmod Warning:
+-------------------------------------------------------------------------------
+The following dependent module(s) are not currently loaded:
+py-numpy/1.20.3_py39 (required by: py-tensorflow/2.10.0_py39)
+-------------------------------------------------------------------------------
+
+
+
+2026-12-02 17:27:26.227202: E tensorflow/stream_executor/cuda/cuda_blas.cc:2981] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+Traceback (most recent call last):
+  File "/scratch/users/poojaa/interpretability/run_motif_localization.py", line 319, in <module>
+    main()
+  File "/scratch/users/poojaa/interpretability/run_motif_localization.py", line 313, in main
+    extraction(args)
+  File "/scratch/users/poojaa/interpretability/run_motif_localization.py", line 102, in extraction
+    manifest = make_pilot_manifest(args.backgrounds, motifs=PANEL,
+  File "/scratch/users/poojaa/interpretability/motif_depth_tracing_core.py", line 107, in make_pilot_manifest
+    else distant_scrambles(motif, n_scrambles, seed))
+  File "/scratch/users/poojaa/interpretability/motif_depth_tracing_core.py", line 63, in distant_scrambles
+    raise ValueError(f"{motif}: only {len(choices)} eligible scrambles at distance "
+ValueError: GGGCGG: only 5 eligible scrambles at distance >=2; requested 8

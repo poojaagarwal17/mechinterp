@@ -1,0 +1,30 @@
+  main_conv_0      raw_same=0.897 readable_same=0.876 readable_ctrl=0.997
+  main_conv_0_relu raw_same=0.921 readable_same=0.752 readable_ctrl=1.009
+  main_dil_conv_1  raw_same=0.924 readable_same=0.858 readable_ctrl=1.001
+  main_add_1       raw_same=0.908 readable_same=0.868 readable_ctrl=1.003
+  main_add_1_relu  raw_same=0.926 readable_same=0.705 readable_ctrl=1.016
+  main_dil_conv_2  raw_same=0.907 readable_same=0.772 readable_ctrl=1.018
+  main_add_2       raw_same=0.918 readable_same=0.818 readable_ctrl=1.010
+  main_add_2_relu  raw_same=0.919 readable_same=0.657 readable_ctrl=1.021
+  main_dil_conv_3  raw_same=0.861 readable_same=0.690 readable_ctrl=1.023
+  main_add_3       raw_same=0.899 readable_same=0.734 readable_ctrl=1.017
+  main_add_3_relu  raw_same=0.895 readable_same=0.596 readable_ctrl=1.026
+  main_dil_conv_4  raw_same=0.848 readable_same=0.640 readable_ctrl=1.027
+  main_add_4       raw_same=0.871 readable_same=0.658 readable_ctrl=1.023
+  main_add_4_relu  raw_same=0.870 readable_same=0.622 readable_ctrl=1.022
+  main_dil_conv_5  raw_same=0.755 readable_same=0.613 readable_ctrl=1.027
+  main_add_5       raw_same=0.812 readable_same=0.627 readable_ctrl=1.025
+  main_add_5_relu  raw_same=0.810 readable_same=0.593 readable_ctrl=1.026
+  main_dil_conv_6  raw_same=0.693 readable_same=0.574 readable_ctrl=1.028
+  main_add_6       raw_same=0.730 readable_same=0.588 readable_ctrl=1.026
+  main_add_6_relu  raw_same=0.745 readable_same=0.555 readable_ctrl=1.028
+  main_dil_conv_7  raw_same=0.581 readable_same=0.510 readable_ctrl=1.033
+  main_add_7       raw_same=0.628 readable_same=0.605 readable_ctrl=1.021
+  main_add_7_relu  raw_same=0.683 readable_same=0.525 readable_ctrl=1.030
+  main_dil_conv_8  raw_same=0.597 readable_same=0.592 readable_ctrl=1.030
+  main_add_8       raw_same=0.672 readable_same=0.594 readable_ctrl=1.023
+  main_add_8_relu  raw_same=0.806 readable_same=0.549 readable_ctrl=1.031
+
+readable same-profile min at main_dil_conv_7 (0.510)
+end add_8_relu: raw=0.806 readable=0.549
+saved results/profile_mining_myc/same_profile_readable_subspace.png

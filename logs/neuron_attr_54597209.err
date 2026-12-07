@@ -1,0 +1,10 @@
+Lmod Warning:
+-------------------------------------------------------------------------------
+The following dependent module(s) are not currently loaded:
+py-numpy/1.20.3_py39 (required by: py-tensorflow/2.10.0_py39)
+-------------------------------------------------------------------------------
+
+
+
+/var/spool/slurmd/job54597209/slurm_script: line 15: 13066 Killed                  python analyze_neuron_attribution.py
+[2026-12-03T15:03:00.813] error: Detected 1 oom_kill event in StepId=54597209.batch. Some of the step tasks have been OOM Killed.

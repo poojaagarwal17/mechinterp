@@ -1,0 +1,33 @@
+main_conv_0: 64 filters, width 21
+weak             27
+partial_motif    21
+full_motif       16
+
+top full-motif filters:
+  channel    full6    best5    best4    best3  best_offset       kind
+      54 0.739809 0.731647 0.805069 0.846479            8 full_motif
+      53 0.723667 0.702005 0.699403 0.730253            1 full_motif
+       3 0.698793 0.695726 0.662723 0.820381            8 full_motif
+      41 0.694192 0.676358 0.612561 0.740485            3 full_motif
+      14 0.649395 0.607413 0.657092 0.868658            6 full_motif
+       4 0.627503 0.641588 0.638010 0.712510            5 full_motif
+
+top partial-motif filters:
+  channel    full6    best5    best4    best3  best_offset          kind
+      57 0.536620 0.749420 0.804758 0.842837           10 partial_motif
+      23 0.536101 0.658281 0.706741 0.812614            8 partial_motif
+      31 0.533472 0.664444 0.844465 0.872064           11 partial_motif
+      43 0.531185 0.502757 0.669893 0.679547            4 partial_motif
+      63 0.526960 0.608650 0.700676 0.697145           15 partial_motif
+      46 0.523010 0.671078 0.684499 0.777752            1 partial_motif
+
+conv_0 top sequence-neurons (attribution): [16, 21, 2, 60, 30, 7, 36, 15]
+ channel    full6    best4       kind
+      60 0.623870 0.621624 full_motif
+      15 0.611857 0.893907 full_motif
+       2 0.593528 0.705521 full_motif
+       7 0.556595 0.652502 full_motif
+      30 0.513238 0.607698       weak
+      21 0.319959 0.470829       weak
+      36 0.269835 0.592919       weak
+      16 0.182405 0.531282       weak
