@@ -289,3 +289,13 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - controls: whole-layer ablation; per-layer single-channel scan
 - builds on: F-010, F-014
 - caveats: greedy forward selection can overcount a truly-minimal set under heavy redundancy (true minimal = combinatorial)
+
+### F-027 — A per-neuron within-pair invariance screen identifies individual MYC neurons that are sequence-invariant but profile-sensitive, independently corroborating the F-014 "profile neurons" and shortlisting channels for the causal test.
+- status: pending run (notebook built + helper smoke-tested; full run with permutation null/FDR and figures not yet read)
+- date: 2026-12-07
+- model/head/fold: MYC fold_0; profile head (mined predicted-profile shape); no new inference — reads `mining_cache.npz` only
+- method + citation: on the F-015 mined pair sets (same-profile/different-sequence TEST vs sequence-distance-matched different-profile CONTROL), score each neuron (layer×channel, 20-bin z-scored activation) by `d_control − d_same` where `d = mean_bins|z_a − z_b|`; label-permutation null (1000 perms, 10k-pair subsample/set) + BH-FDR over 26×64=1664 neurons; cross-check vs F-014 partial-RSA profile_score. citation needed (representational-invariance / RSA, Kriegeskorte 2008)
+- evidence: `myc_07_within_pair_invariance_screen.ipynb`; outputs → `results/profile_mining_myc/within_pair_invariance.csv` (+ `_by_layer.csv`, `_meta.json`), `figures/myc_07_within_pair_invariance/`. SMOKE-TEST PREVIEW (helpers, all pairs, no null yet): control is clean (test/control sequence-distance identical 1.0125/1.0125; profile-distance 0.135 vs 0.973); mean invariance score `main_conv_0` +0.053 (low baseline) → `main_dil_conv_7` +0.213 (all 64 channels positive, max +0.346) → `main_add_8_relu` bimodal (max +0.338, min −0.210). Numeric takeaway pending my read of the executed null/FDR/overlap cells.
+- controls: built-in sequence-distance-matched control pairs; `main_conv_0` as low baseline; label-permutation null + BH-FDR
+- builds on: F-014, F-015, F-024, F-025, F-026
+- caveats: correlational (invariance ≠ causal use); feeds the single-channel causal ablation follow-up (TODO); preview numbers are from a helper smoke test, not the full notebook

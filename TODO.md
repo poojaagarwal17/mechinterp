@@ -7,13 +7,14 @@ disentangle them there).
 
 ## Core causal confirmations (highest priority)
 
-- [ ] **Per-neuron within-pair invariance screen on the mined same-profile MYC pairs.**
-  NOT YET DONE. Using the existing `results/profile_mining_myc/mining_cache.npz` (no new
-  inference): for each neuron compute `mean|act_a − act_b|` over the ~40k same-profile/
-  different-sequence pairs vs over the diff-profile control pairs, then rank by
-  `(control − same)` to select neurons that are **sequence-invariant but profile-sensitive**
-  — i.e. the neurons that are consistently equal across same-profile pairs. Cross-check
-  overlap with the F-014 "profile neurons"; then causally test them. (Extends F-014, F-015.)
+- [~] **Per-neuron within-pair invariance screen on the mined same-profile MYC pairs.**
+  NOTEBOOK BUILT (`myc_07_within_pair_invariance_screen.ipynb`, F-027), helpers smoke-tested,
+  AWAITING FULL RUN. Reads `mining_cache.npz` only (no new inference): per neuron,
+  `score = d_control − d_same` where `d = mean_bins|z_a − z_b|` over the F-015 mined pairs;
+  label-permutation null + BH-FDR; cross-check vs F-014 profile neurons; shortlist for the
+  causal test. STILL OPEN: run the notebook, read null/FDR/overlap cells, promote F-027, then
+  **causally test** the shortlisted `main_dil_conv_7` / `main_add_8_relu` neurons (new inference,
+  separate notebook). (Extends F-014, F-015; feeds F-026.)
 
 - [~] **Causal ablation of the F-014 isolated neurons.** PARTIALLY DONE in F-026
   (`myc_06`): top-5 profile neurons at `main_add_8_relu` move the profile ~10× more than
