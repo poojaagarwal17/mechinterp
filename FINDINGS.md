@@ -19,6 +19,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 ## Theme A — OCT4 internal representation (new single-task BPNet)
 
 ### F-001 — Inserting the OCT4 motif into background sequences raises the model's predicted OCT4 binding above composition-matched control insertions.
+- **TL;DR:** inserting `ATGCAAAT` at the center raises predicted OCT4 binding above 839 shuffled-motif controls on both heads.
 - status: supported
 - date: 2026-10-24
 - model/head/fold: new OCT4 ENCSR392DGA split000; counts + profile heads; motif inserted at center, forward strand
@@ -29,6 +30,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: insertion-based effect, not a genomic-occupancy claim
 
 ### F-002 — A reproducible set of first-layer filters in the new OCT4 model responds selectively to the OCT4 motif, and the selection replicates on held-out backgrounds.
+- **TL;DR:** `main_conv_0` channels 1/8/13/57/63 (pre-ReLU) fire selectively on OCT4; selection replicates on held-out backgrounds (matched AUROC up to 0.98).
 - status: supported
 - date: 2026-10-25
 - model/head/fold: new OCT4; `main_conv_0` activations
@@ -39,6 +41,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: activation-association, not causal (causal test = F-010)
 
 ### F-003 — First-layer filters 1 and 63 match the complete OCT4 motif most strongly, while filter 40 activates on OCT4 yet carries no sequence-weight evidence for it.
+- **TL;DR:** `main_conv_0` ch1 & ch63 match the full `ATGCAAAT` best (corr ≈ 0.75, 100th pct); ch40 fires on OCT4 but has no motif in its weights (0.41, 60th pct).
 - status: supported
 - date: 2026-10-26
 - model/head/fold: new OCT4; `main_conv_0` weights (only conv_0 is PWM-comparable)
@@ -49,6 +52,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: short-fragment hits (AT/AA/AAT) are not exceptional after null correction — frame as low-level features, not OCT4 proof
 
 ### F-004 — In the new OCT4 model, channel 46 is not a DNA detector but a residual integrator whose OCT4 response grows block by block through the trunk.
+- **TL;DR:** residual channel 46 is no DNA detector; its OCT4 contrast climbs from `add_2` 0.24 to `add_7` 1.76.
 - status: supported
 - date: 2026-10-26
 - model/head/fold: new OCT4; residual-add activations
@@ -59,6 +63,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: correlational magnitude; causal confirmation = F-010
 
 ### F-005 — First-layer filters read the OCT4 motif the same way regardless of where it is inserted, but deeper channels' response strength becomes increasingly dependent on local sequence context.
+- **TL;DR:** `main_conv_0` ch1/63/8 read the motif identically at any position (cosine ≈ 0.99); late channels (`main_add_7_relu:55`, `main_dil_conv_8:35`, `main_add_8:33`) grow context-dependent (projection CV ≈ 0.08–0.09).
 - status: supported
 - date: 2026-10-26
 - model/head/fold: new OCT4; `main_conv_0`..`main_add_8` activations
@@ -69,6 +74,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: all 130 candidates pass all pass/fail thresholds → thresholds non-discriminative; report continuous quantities (CV, cosine, displacement)
 
 ### F-006 — Individual OCT4-responsive channels have identifiable preferred input sequences, measured by saturation mutagenesis and high-activating permutation families.
+- **TL;DR:** per-channel preferred sequences via saturation mutagenesis + top-activating permutation families — specific neurons/bases pending my read of executed figures.
 - status: pending run (executed outputs not yet read)
 - date: 2026-10-26
 - model/head/fold: new OCT4; per-layer/channel
@@ -83,6 +89,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 ## Theme B — OCT4 old vs new BPNet: comparison and causal circuit
 
 ### F-007 — The old multitask model concentrates OCT4 detection in two full-motif first-layer filters, whereas the new single-task model spreads it across four full-motif plus five partial-motif filters.
+- **TL;DR:** old = 2 full detectors (`conv1d_1` ch17, ch23); new = 4 full (`main_conv_0` ch1/18/30/63) + 5 partial (ch22 `TTGCAT`, ch48 `ATTGCAT`, ch57 `ATGCAAT`, ch3 `ATGCAAA`, ch9 `AGCT`).
 - status: supported
 - date: 2026-11-09
 - model/head/fold: old OSKN multitask (`conv1d_1`) vs new OCT4 (`main_conv_0`); first-layer weights
@@ -93,6 +100,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: weight-only, not causal; old = multitask 1000-bp model, raw magnitudes not comparable to new
 
 ### F-008 — Ablating the top early-layer channels abolishes OCT4 output in the old model, but in the new model the causal bottleneck is the second residual block rather than the first convolution.
+- **TL;DR:** old bottleneck = top-5 of `conv1d_1`/`add_1`/`add_2` (~0% retained); new bottleneck = `main_add_2` (14% retained), not `main_conv_0` (79%).
 - status: supported
 - date: 2026-10-28
 - model/head/fold: old (motif−scramble output selectivity, baseline 0.237) vs new (baseline 0.183); counts/output selectivity
@@ -103,6 +111,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: ablates a SET of 5 channels, not single channels; matched-random-set control still needed
 
 ### F-009 — The old model's strongest OCT4 representation sits early in the trunk and the new model's sits deep, but different tasks and input lengths confound this as an architecture claim.
+- **TL;DR:** old's strongest OCT4 layer at relative depth 0.167 (ratio 0.62), new's at 0.688 (ratio 0.90) — but task/input-length confound makes this suggestive only.
 - status: inconclusive
 - date: 2026-10-29
 - model/head/fold: old vs new; scale-corrected trunk contrast
@@ -113,6 +122,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: suggestive, not a controlled architecture experiment; exhaustive discovery/validation exists for the NEW model only; old vs new differ in task count and input length
 
 ### F-010 — In the new OCT4 model, a redundant committee of first-layer channels is integrated into a single deep channel (46 at add_7) that inherits ~90% of its OCT4 response and feeds the output.
+- **TL;DR:** `main_conv_0` committee ch8 (hub)/1/63/13 → deep ch46 @ `main_add_7` (no motif weights of its own, inherits ~90%) → counts.
 - status: supported
 - date: 2026-11-11
 - model/head/fold: new OCT4; counts head; GC-background mean-ablation
@@ -123,6 +133,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: counts is a small saturated scalar; internal-response readout preferred for the carrier search (see TODO / F-019)
 
 ### F-011 — In the old model, a single first-layer detector (ch17) propagates through the residual stream and is recoded into a late channel (ch50 at add_9) that drives the output.
+- **TL;DR:** old `conv1d_1` ch17 (wt 0.79) tops `add_1`–`add_8` and is recoded into ch50 @ `add_9`; ablating ch17 collapses add_9:ch50 ~85%.
 - status: supported
 - date: 2026-11-11
 - model/head/fold: old OSKN; OCT4 counts; GC-background mean-ablation
@@ -133,6 +144,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: legacy checkpoint (loaded via `load_model_compat`)
 
 ### F-012 — Weight-matching and activation-specificity flag channels that turn out to be causally irrelevant, so only ablation identifies the true OCT4 circuit.
+- **TL;DR:** ch57 scores high on every static metric (consensus/weight/specificity) yet is causally dead; the real linchpin ch8 (wt 0.60) is missed by weights and caught only by activation/z-score.
 - status: supported (cross-cutting methodological finding)
 - date: 2026-11-11
 - model/head/fold: new + old OCT4
@@ -143,6 +155,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: —
 
 ### F-013 — Tier-2 ablations characterize how OCT4 channels combine — joint vs additive effects, pairwise redundancy, conditional necessity, detect-then-integrate, and suppressive channels — beyond single-channel effects.
+- **TL;DR:** multi-channel joint/conditional/redundancy/suppressor ablations of the OCT4 committee — specific per-channel numbers pending my read of executed cells.
 - status: pending run (executed cells not yet read for numeric takeaways)
 - date: 2026-11-11
 - model/head/fold: new (+ old) OCT4; counts
@@ -157,6 +170,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 ## Theme C — Single-task MYC depth-of-representation
 
 ### F-014 — In the MYC model the first convolution encodes only input sequence and the deepest blocks encode almost entirely the output profile, with the population handing off around block 3–4.
+- **TL;DR:** `main_conv_0` = 64/64 sequence neurons, `main_dil_conv_8` = 64/64 profile neurons; the population flips to profile-majority around `main_add_3_relu` (32 profile / 23 seq).
 - status: supported
 - date: 2026-12-03
 - model/head/fold: MYC fold_0; internal activations
@@ -167,6 +181,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: correlational; a deep "profile neuron" may carry inherited residual signal → causal ablation partially done in F-026 (TODO); sequence-score magnitudes modest (seq RDM is very high-dim). CITABLE SOURCE for the per-layer counts/crossover numbers = F-025 (`myc_05`), which supersedes the figures quoted here from the `analyze_neuron_attribution.py` run
 
 ### F-015 — Different MYC sequences that the model maps to the same predicted profile have the most similar internal activations around block 7, locating where the output profile is represented.
+- **TL;DR:** same-profile/different-sequence activations converge most at block 7 (`main_dil_conv_7`), where profile|sequence partial-RSA peaks at 0.25.
 - status: supported
 - date: 2026-12-03
 - model/head/fold: MYC fold_0; profile head; central 1 kb cropped, 20 spatial bins × 64 channels
@@ -177,6 +192,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: correlational (needs causal profile-subspace patch at block 7 — TODO; note F-026 shows the block-7 *write* is not causal); absolute RSA modest (~0.25); coarse 20-bin × channel representation. CITABLE SOURCE for the depth/RSA-peak numbers = F-025 (`myc_05`); the pair-count and faithfulness numbers = F-024 (`myc_04`)
 
 ### F-016 — Ablating individual residual writes shows the MYC profile is assembled in the early-to-middle blocks and is essentially complete (nothing left to remove) by block 8.
+- **TL;DR:** profile_frac_removed peaks at `main_dil_conv_1`–`2` (~1.36–1.42) and falls to −0.01 by `main_dil_conv_8`; OCT4 shows the same shape (0.99 → 0.13).
 - status: supported
 - date: 2026-12-03
 - model/head/fold: MYC fold_0 (+ new OCT4); profile + counts; per-write GC-mean ablation
@@ -187,6 +203,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: counts readout too saturated to interpret (frac can exceed 1 = overshoot); whole-write ablation, not per-channel
 
 ### F-017 — Across depth the MYC and OCT4 models keep detecting motif presence perfectly but progressively tolerate single-base mismatches, marking the leading edge of motif-to-signal transduction.
+- **TL;DR:** presence & cross-motif AUROC stay ~1.0 at every layer, but mutant-rejection AUROC declines with depth (MYC 1.0 → 0.88–0.92; OCT4 0.91 → 0.765 @ `main_add_8_relu`); ReLU sheds tuning and sparsifies.
 - status: supported
 - date: 2026-12-02
 - model/head/fold: MYC fold_0 + new OCT4; all 26 trunk layers; internal activations via GIA insertions
@@ -207,6 +224,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: superseded by the per-notebook split below
 
 ### F-020 — Apart from the first convolution, the MYC motif is represented redundantly across many channels and blocks, so removing any single one barely dents it.
+- **TL;DR:** only `main_conv_0` ablation collapses all 26 readouts; per-neuron max influence is small and decays (conv_0 +0.52 → dil_conv_6+ ≤0.14, layer mean ≈ +0.01).
 - status: supported
 - date: 2026-12-04
 - model/head/fold: MYC fold_0; internal motif response (motif−scramble), measured at all 26 readouts; `main_conv_0`..`main_dil_conv_8` writes
@@ -217,6 +235,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: internal motif-response readout; counts-based output impact unreliable under mean-ablation (see F-026)
 
 ### F-021 — MYC motif detection is front-loaded: the first convolution is the only DNA entry point and the sole across-the-board bottleneck, and only the first ~3 blocks are individually critical.
+- **TL;DR:** ablating `main_conv_0` collapses all 26 readouts (64/64 sequence neurons, 0 profile); `main_dil_conv_1` collapses only 5, `dil_conv_2`+ only 1 each.
 - status: supported
 - date: 2026-12-04
 - model/head/fold: MYC fold_0; internal activations + per-block ablation
@@ -227,6 +246,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: overlaps F-017 (tuning erosion) and F-014 (conv_0 all-sequence); this entry is the MYC per-block "entry point" framing
 
 ### F-022 — The MYC first layer holds a mix of full-E-box and partial-motif detectors (16 full, 21 partial, 27 weak), making distributed partial-motif detection a measured MYC result, and sequence-coding channels are a broader set than motif detectors.
+- **TL;DR:** `main_conv_0` = 16 full-E-box + 21 partial + 27 weak; top full-`CACGTG` filters ch54 (0.74)/53/3/41/14; top RSA sequence neurons (ch30/21/36/16) are NOT E-box filters.
 - status: supported
 - date: 2026-12-04
 - model/head/fold: MYC fold_0; `main_conv_0` weights (64 filters, width 21)
@@ -237,6 +257,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: cosine-to-PWM is weight-only, not causal; no composition-matched null here (unlike F-007) → thresholds are descriptive
 
 ### F-023 — Each residual block actively re-writes and amplifies the MYC motif rather than passively relaying it, with mid-blocks removing 40–77% of the downstream motif response when ablated.
+- **TL;DR:** per-write downstream influence: `main_dil_conv_1` 0.73 → `_5` 0.51 → `_8` 0.12 (vs ~0 for a passive relay) — each mid write actively amplifies.
 - status: supported
 - date: 2026-12-03
 - model/head/fold: MYC fold_0; internal motif response at downstream readouts; per-write ablation
@@ -247,6 +268,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: deep writes read previous-layer features, not DNA — "re-identify" = transform an extracted feature, not re-detect the k-mer; same `downstream_influence` table as F-020, different framing
 
 ### F-024 — The MYC model maps genuinely different sequences — sometimes with no E-box at all — onto nearly identical predicted profiles, and these are real IDR peaks whose predicted shapes are locus-faithful.
+- **TL;DR:** 110 locus pairs (of ~2M) have profile-shape corr ≥0.95 but up to 78% sequence-different — e.g. one locus has a central `CACGTG`, its match has no E-box, yet near-identical predicted profile.
 - status: supported
 - date: 2026-12-07
 - model/head/fold: MYC fold_0; profile head; 2000 real MYC peaks
@@ -257,6 +279,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: this establishes the invariance that F-015 exploits; faithfulness r modest (0.22), driven by high-signal peaks
 
 ### F-025 — In the MYC model, alignment to the output profile rises monotonically with depth and peaks at blocks 7–8, while the per-neuron population flips to profile-majority at block ~3–4 and becomes nearly all-profile by block 7.
+- **TL;DR:** rsa_profile_partial rises 0.074 (`main_conv_0`) → 0.251 (`main_dil_conv_7`) as rsa_sequence falls 0.481 → 0.244; profile neurons become majority first at `main_add_3_relu` (32/23), reaching 62–64/64 by `main_dil_conv_7`/`_8`.
 - status: supported
 - date: 2026-12-04
 - model/head/fold: MYC fold_0; partial RSA + per-neuron attribution
@@ -267,6 +290,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: correlational "present/decodable," which F-026 shows is NOT where the profile is causally used; supersedes the rougher numbers quoted in F-014/F-015
 
 ### F-026 — The MYC profile is causally read in the final block (main_add_8_relu), not at the block-7 peak of its representation: ablating the top-5 profile neurons there moves the output profile ~10× more than random, while ablating the block-7 write does nothing.
+- **TL;DR:** top-5 profile neurons @ `main_add_8_relu` → profile change 0.293 (~10× random 0.029) vs 0.007 ≈ random @ `main_dil_conv_7`; conv_0 top-5 sequence neurons → motif change 0.279 (~3–4× random).
 - status: supported
 - date: 2026-12-04
 - model/head/fold: MYC fold_0; profile + counts; causal mean-ablation of neuron groups
@@ -281,6 +305,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 ## Planned / not yet run
 
 ### F-019 — Planned: a prior-free causal search for which channel groups carry the motif signal at each layer, and whether the carrier set relays or persists across depth.
+- **TL;DR:** planned prior-free forward-selection channel-group ablation per layer (readout = internal motif response at `main_add_8_relu`) — not yet run.
 - status: pending run
 - date: 2026-12-07
 - model/head/fold: MYC fold_0 + new OCT4; readout = internal motif response surviving to `main_add_8_relu` (NOT the saturated counts scalar)
@@ -291,6 +316,7 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - caveats: greedy forward selection can overcount a truly-minimal set under heavy redundancy (true minimal = combinatorial)
 
 ### F-027 — A per-neuron within-pair invariance screen identifies individual MYC neurons that are sequence-invariant but profile-sensitive, independently corroborating the F-014 "profile neurons" and shortlisting channels for the causal test.
+- **TL;DR:** per-neuron invariance score rises `main_conv_0` +0.053 → `main_dil_conv_7` +0.213 (all 64 channels positive); `main_add_8_relu` bimodal — specific FDR-significant neurons pending my read of the full null/FDR run.
 - status: pending run (notebook built + helper smoke-tested; full run with permutation null/FDR and figures not yet read)
 - date: 2026-12-07
 - model/head/fold: MYC fold_0; profile head (mined predicted-profile shape); no new inference — reads `mining_cache.npz` only
