@@ -1,0 +1,22 @@
+{
+  "model": "/scratch/users/poojaa/interpretability/bpnet.model.h5",
+  "layer": "conv1d_1",
+  "n_bg": 100,
+  "n_scr": 100,
+  "motif": "ATGCAAAT",
+  "conditions": {
+    "before": [],
+    "ablate ch17": [
+      17
+    ],
+    "ablate ch23": [
+      23
+    ],
+    "ablate ch17+ch23": [
+      17,
+      23
+    ]
+  },
+  "reference": "bg_mean",
+  "source_notebook": "oct4_ch17_ch23_motif_vs_scramble_fullcross.ipynb"
+}

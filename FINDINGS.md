@@ -16,7 +16,134 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 
 ---
 
-## Theme A — OCT4 internal representation (new single-task BPNet)
+## Old OCT4 model (legacy OSKN multitask `bpnet.model.h5`)
+
+_Includes the old-vs-new OCT4 comparisons (F-007/008/009) and the cross-cutting OCT4 methods (F-012 metric-vs-causal, F-013 tier-2), which anchor the old-model circuit work._
+
+### F-007 — The old multitask model concentrates OCT4 detection in two full-motif first-layer filters, whereas the new single-task model spreads it across four full-motif plus five partial-motif filters.
+- **TL;DR:** old = 2 full detectors (`conv1d_1` ch17, ch23); new = 4 full (`main_conv_0` ch1/18/30/63) + 5 partial (ch22 `TTGCAT`, ch48 `ATTGCAT`, ch57 `ATGCAAT`, ch3 `ATGCAAA`, ch9 `AGCT`).
+- status: supported
+- date: 2026-11-09
+- model/head/fold: old OSKN multitask (`conv1d_1`) vs new OCT4 (`main_conv_0`); first-layer weights
+- method + citation: weight-only scan of all 64 first-layer kernels vs 840 composition-matched permutations; normal-tail p (empirical p floors at 1/840); fragment lengths k3–k7; BH across 64 channels. citation needed
+- evidence: old = 2 full detectors (ch17, ch23), 0 partial-only. new = 4 full (ch1/18/30/63) + 5 partial-only (ch22 `TTGCAT` RC half-site, ch48 `ATTGCAT`, ch57 `ATGCAAT`, ch3 `ATGCAAA`, ch9 `AGCT`). `results/partial_motif_detectors/`, `compare_old_new_partial_motif_detectors.ipynb`
+- controls: composition-matched null; BH-FDR
+- builds on: —
+- caveats: weight-only, not causal; old = multitask 1000-bp model, raw magnitudes not comparable to new
+
+### F-008 — Ablating the top early-layer channels abolishes OCT4 output in the old model, but in the new model the causal bottleneck is the second residual block rather than the first convolution.
+- **TL;DR:** old bottleneck = top-5 of `conv1d_1`/`add_1`/`add_2` (~0% retained); new bottleneck = `main_add_2` (14% retained), not `main_conv_0` (79%).
+- status: supported
+- date: 2026-10-28
+- model/head/fold: old (motif−scramble output selectivity, baseline 0.237) vs new (baseline 0.183); counts/output selectivity
+- method + citation: ablation of each layer's top-5 selected channels; percent of baseline selectivity retained
+- evidence: old — `conv1d_1`/`add_1`/`add_2` top-5 → ~0% retained; `add_4`+ → >92% retained. new — bottleneck `main_add_2` (14% retained), `main_conv_0` 79%, late blocks 60–92%. `results/bpnet_motif_scan/layerwise_ablation.csv`, `results/bpnet_motif_scan_newmodel/layerwise_ablation.csv`, `results/comparison_old_vs_new/`
+- controls: per-model baseline selectivity
+- builds on: F-002, F-007
+- caveats: ablates a SET of 5 channels, not single channels; matched-random-set control still needed
+
+### F-009 — The old model's strongest OCT4 representation sits early in the trunk and the new model's sits deep, but different tasks and input lengths confound this as an architecture claim.
+- **TL;DR:** old's strongest OCT4 layer at relative depth 0.167 (ratio 0.62), new's at 0.688 (ratio 0.90) — but task/input-length confound makes this suggestive only.
+- status: inconclusive
+- date: 2026-10-29
+- model/head/fold: old vs new; scale-corrected trunk contrast
+- method + citation: ratio-of-means / relative-depth standardization across the trunk; scramble design (10-scramble robustness available)
+- evidence: old strongest layer at relative depth 0.167 (ratio 0.620); new at 0.688 (ratio 0.900). `results/comparison_old_vs_new/depth_trend_comparison.png`, `results/bpnet_raw_effect_controls100_comparison/`
+- controls: scramble controls; 10-scramble robustness outputs
+- builds on: F-007, F-008
+- caveats: suggestive, not a controlled architecture experiment; exhaustive discovery/validation exists for the NEW model only; old vs new differ in task count and input length
+
+### F-011 — In the old model, a single first-layer detector (ch17) propagates through the residual stream and is recoded into a late channel (ch50 at add_9) that drives the output.
+- **TL;DR:** old `conv1d_1` ch17 (wt 0.79) tops `add_1`–`add_8` and is recoded into ch50 @ `add_9`; ablating ch17 collapses add_9:ch50 ~85%.
+- status: supported
+- date: 2026-11-11
+- model/head/fold: old OSKN; OCT4 counts; GC-background mean-ablation
+- method + citation: GC-background mean-ablation + source tracing through the residual stream
+- evidence: ch17 (`conv1d_1`, wt 0.79, spec 99) tops `add_1`–`add_8`; recoded into ch50 @ `add_9`; ablating ch17 collapses `add_7:ch17` ~100% and `add_9:ch50` ~85%. ch8/ch33 minor; ch23 is a weight look-alike (spec ~55, weakly causal). `results/tier2/old_all64_causal.csv`, `tier2_old_1..2` notebooks
+- controls: all-64 causal scan; ch23 as negative control
+- builds on: F-007
+- caveats: legacy checkpoint (loaded via `load_model_compat`)
+
+### F-012 — Weight-matching and activation-specificity flag channels that turn out to be causally irrelevant, so only ablation identifies the true OCT4 circuit.
+- **TL;DR:** ch57 scores high on every static metric (consensus/weight/specificity) yet is causally dead; the real linchpin ch8 (wt 0.60) is missed by weights and caught only by activation/z-score.
+- status: supported (cross-cutting methodological finding)
+- date: 2026-11-11
+- model/head/fold: new + old OCT4
+- method + citation: compare 6-method consensus / weight-match / specificity rankings against causal ablation
+- evidence: ch57 (6-method consensus, 88th-pct specific, weight rank 7/8) has zero causal effect even conditionally; ch8 (the causal linchpin) is under-rated by weights (wt 0.60, not an FDR detector) and caught only by activation/z-score. `frac_removed` can exceed 1 because the net motif gain is small and channels oppose each other (non-additive). `results/oct4_channel_metric_consensus/`, `results/tier2/`
+- controls: consensus/weight channels used as negative causal controls
+- builds on: F-010, F-011
+- caveats: —
+
+### F-013 — Tier-2 ablations characterize how OCT4 channels combine — joint vs additive effects, pairwise redundancy, conditional necessity, detect-then-integrate, and suppressive channels — beyond single-channel effects.
+- **TL;DR:** multi-channel joint/conditional/redundancy/suppressor ablations of the OCT4 committee — specific per-channel numbers pending my read of executed cells.
+- status: pending run (executed cells not yet read for numeric takeaways)
+- date: 2026-11-11
+- model/head/fold: new (+ old) OCT4; counts
+- method + citation: multi-channel joint/conditional GC-background mean-ablation (`tier2_ablation.py`)
+- evidence: `results/tier2/` — `t2_1_joint_vs_additive.png`, `t2_2_pairwise_redundancy.png`, `t2_3_conditional_necessity.png`, `t2_4_detect_then_integrate.png`, `t3_suppressors_scatter.png`; notebooks `tier2_1..4`, `tier2_old_1..2`, `tier2_suppressive_channels`, `tier2_repressor_conditionality`
+- controls: additive baseline; pairwise vs single
+- builds on: F-010, F-011
+- caveats: per-notebook numeric claims pending my read of executed cells
+
+### F-028 — In the old OCT4 model, ablating first-layer ch17 abolishes motif-vs-scramble specificity on both heads, confirming ch17 is THE OCT4 detector.
+- **TL;DR:** fully-crossed 100×100 — counts selectivity 0.271→−0.008 (−3% retained), profile 0.049→0.001 (2%); ch23 ablation retains 87%/94%; ch17+ch23 ≈ ch17 alone.
+- status: supported
+- date: 2026-12-10
+- model/head/fold: old OSKN multitask (`bpnet.model.h5`, `conv1d_1`); Oct4 counts + profile heads; GC-background mean-ablation; single legacy checkpoint (no folds)
+- method + citation: per-background paired motif−scramble selectivity ± SEM; 100 backgrounds × 100 composition-matched far-scrambles (Hamming>3), fully crossed; `tier2_ablation.py` MultiMeanAblate. citation needed
+- evidence: counts sel +0.271±0.028 (before) → −0.008±0.004 (ch17); profile +0.049±0.003 → +0.001±0.0004. `oct4_ch17_ch23_motif_vs_scramble_fullcross.ipynb`, `figures/oct4_ch17_ablation/ch17_ch23_motif_vs_scramble_fullcross.{png,svg}`, `..._fullcross_table.csv`, cache `cache/oct4_ch17_ablation/fullcross_res.npz`; GPU job 55430225. Paired-design cross-check agrees (`oct4_ch17_ablation_motif_vs_scramble.ipynb`).
+- controls: 100 composition-matched far-scrambles; ch23 (weak) + ch17+ch23 as comparison conditions; scramble counts ≈ background (5.78 vs 5.79)
+- builds on: F-008, F-011, F-012
+- caveats: single checkpoint; counts scalar is log-scale; bg_mean reference; `frac_removed`>1 at counts is the F-012 saturation artifact (profile readout bounded ~1 is the trustworthy one)
+
+### F-029 — Old-model ch23 is a weak, non-substituting contributor subsumed by ch17, NOT a backup detector; no compensation when ch17 is removed, reference-robust.
+- **TL;DR:** conditional ch23|ch17 (+0.23) < marginal ch23 (+0.56); INT −0.33 (sub-additive); the backup signature (conditional > marginal) is absent across bg-mean/zero/shuffled references; ch23 ~0 on profile. Refines F-011/F-012 wording ("ch23 causally dead" → "redundant/subsumed, not a backup; ~0.56 on counts, ~0 on the ch50 carrier").
+- status: supported
+- date: 2026-12-10
+- model/head/fold: old OSKN; Oct4 counts + profile + `add_9:ch50` carrier readout; GC-background mean-ablation
+- method + citation: conditional/joint single-channel mean-ablation + reference sweep (bg-mean/zero/shuffled-background mean); motivated by the multiple-mediators critique (arXiv:2606.27510, *The Curse of Multiple Mediators: Hidden Interaction Effects in Activation Patching*, Vaidyanathan et al., NeurIPS 2026)
+- evidence: counts cond ch23|ch17 = 0.23/0.30/0.24 across refs (vs marginal 0.56–0.57); INT −0.33/−0.27/−0.33; `add_9:ch50` collapse ch17 84%, ch23 ~0; profile frac ch23 +0.04 vs ch17 +1.02. `tier2_old_3_ch17_ch23_conditional.ipynb`
+- controls: three ablation references (distance-dependence check); ch17 as positive, carrier readout
+- builds on: F-007, F-011, F-012
+- caveats: 100 backgrounds, single seed/checkpoint; counts saturation (frac>1); "subsumed" is relative to the GC-background reference
+
+### F-030 — Old-model ch8 is a gain/amplifier, not an OCT4 detector: it has a large single-channel causal effect yet preserves motif-vs-scramble selectivity.
+- **TL;DR:** ablating ch8 lowers motif (−0.464) and scramble (−0.439) ~equally → selectivity retained 91% (counts)/101% (profile); no OCT4 weight match (full cosine 0.31, no 4–8 bp core, no RC); independent of ch17 (keeps 82%) and bypasses the ch50 carrier. Explains its outsized `frac_removed` (1.75) vs weak specificity (pctile 60.6).
+- status: supported
+- date: 2026-12-10
+- model/head/fold: old OSKN; Oct4 counts + profile; `conv1d_1`; GC-background mean-ablation
+- method + citation: fully-crossed (100×100) motif-vs-scramble selectivity ablation (detector = selectivity collapses; amplifier = both drop, gap kept); conditional ch8|ch17; weight centered-cosine + submotif-by-length + factor-motif cosine. citation needed
+- evidence: `oct4_ch8_motif_vs_scramble_fullcross.ipynb` (table `figures/oct4_ch8_investigation/ch8_motif_vs_scramble_fullcross_table.csv`, figure `ch8_detector_vs_amplifier.png`, GPU job 55446315); conditional in `tier2_old_4_ch8_ch17_conditional.ipynb`; weights in `oct4_ch8_what_is_it.ipynb` (`ch8_ch17_ch23_ch33_ch60_filter_weights.png`). First-layer specificity 60.6 = parallel channel to ch17 (cannot amplify ch17 at its own layer).
+- controls: ch17 (detector, collapses to −3%) and the three inert deep channels as reference; log-scale note (multiplicative gain = additive log shift preserves selectivity)
+- builds on: F-011, F-012
+- caveats: "amplifier" operationally = ablation lowers motif and scramble together; a full mechanistic confirmation (multiplicative gain / what ch8 reads) needs ISM; weak diffuse weights make the feature unnameable from weights
+
+### F-031 — The old model's high-specificity conv1d_1 channels are a mix of roles, not detectors: ch33 ≈ a Sox2 (cross-factor) detector and ch60 ≈ an apparent suppressor; only ch17 reads the OCT4 motif.
+- **TL;DR:** ch33 best motif match Sox2 0.785 (preferred core `CATTG`), causal +0.93; ch60 negative causal −0.24 (ablation RAISES OCT4 output) with arrangement-sensitive specificity (pctile 80, not pure composition) and weak non-OCT4 weights. ch13 chance-specific + dead. Demonstrates F-012 at scale (amplifier/look-alike/other-factor/suppressor all score high statically).
+- status: inconclusive (weight-only feature reads + single-channel causal; behavioral roles not yet confirmed by selectivity ablation)
+- date: 2026-12-10
+- model/head/fold: old OSKN; Oct4 counts; `conv1d_1`; weights + `old_all64_causal.csv`
+- method + citation: centered-cosine of each filter to the four factor motifs (Oct4/Sox2/Nanog/Klf4) + submotif-by-length + argmax preferred sequence; cross-referenced with single-channel causal `frac` and OCT4 percentile. citation needed
+- evidence: ch33 OCT4 0.46 / Sox2 0.785 / Nanog 0.62, causal +0.93, spec 82; ch60 OCT4 0.34 / Sox2 0.58, causal −0.24, spec 80; ch8 OCT4 0.31/Sox2 0.55 (amplifier, F-030). `oct4_ch8_what_is_it.ipynb`, figure `ch8_ch17_ch23_ch33_ch60_filter_weights.png`
+- controls: ch17 (true detector, OCT4 0.79 consistent across submotif lengths) and ch23 as weight references; composition-matched scrambles isolate arrangement (pctile>50 ⇒ not a composition detector)
+- builds on: F-007, F-012
+- caveats: feature reads are weight-only and unreliable for weak/diffuse filters (argmax "GC/CpG" retracted for ch60); ISM needed to name features; ch33=Sox-composite and ch60=suppressor need behavioral confirmation (selectivity ablation; Sox2/composite insertion)
+
+### F-032 — Genuine OCT4 computation exists past the first conv (conv1d_4:ch18), but most heatmap-salient deep channels are residual carry-through, not computation.
+- **TL;DR:** per-channel ablation at conv layers (which the F-008 scan skipped) — conv1d_4:ch18 frac +0.46, motif drop 0.122 vs scramble 0.045 (sel kept 72%) = real nonzero effect; conv1d_4:ch6, conv1d_5:ch46, conv1d_5:ch6 all ~0 (inert). add_* "importance" is partly pass-through (x in x+f(x)); the conv output isolates new computation.
+- status: supported (ch18 has a real nonzero causal effect, clearly separated from the inert channels); detector-vs-amplifier CHARACTER is pending (0.077 selectivity gap within a few SEM)
+- date: 2026-12-10
+- model/head/fold: old OSKN; Oct4 counts; `conv1d_4`/`conv1d_5` channel mean-ablation to per-layer background mean
+- method + citation: single-channel mean-ablation at post-first conv layers; motif vs 100 paired composition-matched far-scrambles; frac_removed + motif/scramble drop decomposition (shared drop = amplifier, extra motif drop = detector). citation needed
+- evidence: conv1d_4:ch18 motif 6.056→5.934, scramble 5.782→5.737, frac +0.463, sel kept 72%; others frac −0.004/−0.014/+0.000, sel kept ~100%. `oct4_deep_conv_channel_ablation.ipynb`, `figures/oct4_ch8_investigation/deep_conv_channel_ablation.csv`, strips `deep_conv_channel_ablation_strips.png`, per-seq cache `deep_conv_perseq.npz`; GPU jobs 55451875/55454132. ch18 is the residual dim F-008 repeatedly flagged in its add_3–9 top-5 sets.
+- controls: three inert conv channels as negative controls; dotted background line in the strip figure
+- builds on: F-008, F-011, F-012
+- caveats: 100 paired far-scrambles (NOT fully crossed), single-channel, single checkpoint; the 72% "detector" split rests on a 0.077-count mean gap that is only ~2–3× SEM and not visually convincing → run fully-crossed + SEM before claiming ch18 is a detector vs a weak amplifier; only 4 candidate channels tested (not the full conv1d_2..10 × 64 scan)
+
+---
+
+## New OCT4 model (single-task, ENCSR392DGA)
 
 ### F-001 — Inserting the OCT4 motif into background sequences raises the model's predicted OCT4 binding above composition-matched control insertions.
 - **TL;DR:** inserting `ATGCAAAT` at the center raises predicted OCT4 binding above 839 shuffled-motif controls on both heads.
@@ -84,43 +211,6 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - builds on: F-002, F-003
 - caveats: numeric takeaway pending my read of executed figures
 
----
-
-## Theme B — OCT4 old vs new BPNet: comparison and causal circuit
-
-### F-007 — The old multitask model concentrates OCT4 detection in two full-motif first-layer filters, whereas the new single-task model spreads it across four full-motif plus five partial-motif filters.
-- **TL;DR:** old = 2 full detectors (`conv1d_1` ch17, ch23); new = 4 full (`main_conv_0` ch1/18/30/63) + 5 partial (ch22 `TTGCAT`, ch48 `ATTGCAT`, ch57 `ATGCAAT`, ch3 `ATGCAAA`, ch9 `AGCT`).
-- status: supported
-- date: 2026-11-09
-- model/head/fold: old OSKN multitask (`conv1d_1`) vs new OCT4 (`main_conv_0`); first-layer weights
-- method + citation: weight-only scan of all 64 first-layer kernels vs 840 composition-matched permutations; normal-tail p (empirical p floors at 1/840); fragment lengths k3–k7; BH across 64 channels. citation needed
-- evidence: old = 2 full detectors (ch17, ch23), 0 partial-only. new = 4 full (ch1/18/30/63) + 5 partial-only (ch22 `TTGCAT` RC half-site, ch48 `ATTGCAT`, ch57 `ATGCAAT`, ch3 `ATGCAAA`, ch9 `AGCT`). `results/partial_motif_detectors/`, `compare_old_new_partial_motif_detectors.ipynb`
-- controls: composition-matched null; BH-FDR
-- builds on: —
-- caveats: weight-only, not causal; old = multitask 1000-bp model, raw magnitudes not comparable to new
-
-### F-008 — Ablating the top early-layer channels abolishes OCT4 output in the old model, but in the new model the causal bottleneck is the second residual block rather than the first convolution.
-- **TL;DR:** old bottleneck = top-5 of `conv1d_1`/`add_1`/`add_2` (~0% retained); new bottleneck = `main_add_2` (14% retained), not `main_conv_0` (79%).
-- status: supported
-- date: 2026-10-28
-- model/head/fold: old (motif−scramble output selectivity, baseline 0.237) vs new (baseline 0.183); counts/output selectivity
-- method + citation: ablation of each layer's top-5 selected channels; percent of baseline selectivity retained
-- evidence: old — `conv1d_1`/`add_1`/`add_2` top-5 → ~0% retained; `add_4`+ → >92% retained. new — bottleneck `main_add_2` (14% retained), `main_conv_0` 79%, late blocks 60–92%. `results/bpnet_motif_scan/layerwise_ablation.csv`, `results/bpnet_motif_scan_newmodel/layerwise_ablation.csv`, `results/comparison_old_vs_new/`
-- controls: per-model baseline selectivity
-- builds on: F-002, F-007
-- caveats: ablates a SET of 5 channels, not single channels; matched-random-set control still needed
-
-### F-009 — The old model's strongest OCT4 representation sits early in the trunk and the new model's sits deep, but different tasks and input lengths confound this as an architecture claim.
-- **TL;DR:** old's strongest OCT4 layer at relative depth 0.167 (ratio 0.62), new's at 0.688 (ratio 0.90) — but task/input-length confound makes this suggestive only.
-- status: inconclusive
-- date: 2026-10-29
-- model/head/fold: old vs new; scale-corrected trunk contrast
-- method + citation: ratio-of-means / relative-depth standardization across the trunk; scramble design (10-scramble robustness available)
-- evidence: old strongest layer at relative depth 0.167 (ratio 0.620); new at 0.688 (ratio 0.900). `results/comparison_old_vs_new/depth_trend_comparison.png`, `results/bpnet_raw_effect_controls100_comparison/`
-- controls: scramble controls; 10-scramble robustness outputs
-- builds on: F-007, F-008
-- caveats: suggestive, not a controlled architecture experiment; exhaustive discovery/validation exists for the NEW model only; old vs new differ in task count and input length
-
 ### F-010 — In the new OCT4 model, a redundant committee of first-layer channels is integrated into a single deep channel (46 at add_7) that inherits ~90% of its OCT4 response and feeds the output.
 - **TL;DR:** `main_conv_0` committee ch8 (hub)/1/63/13 → deep ch46 @ `main_add_7` (no motif weights of its own, inherits ~90%) → counts.
 - status: supported
@@ -132,42 +222,9 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - builds on: F-002, F-004
 - caveats: counts is a small saturated scalar; internal-response readout preferred for the carrier search (see TODO / F-019)
 
-### F-011 — In the old model, a single first-layer detector (ch17) propagates through the residual stream and is recoded into a late channel (ch50 at add_9) that drives the output.
-- **TL;DR:** old `conv1d_1` ch17 (wt 0.79) tops `add_1`–`add_8` and is recoded into ch50 @ `add_9`; ablating ch17 collapses add_9:ch50 ~85%.
-- status: supported
-- date: 2026-11-11
-- model/head/fold: old OSKN; OCT4 counts; GC-background mean-ablation
-- method + citation: GC-background mean-ablation + source tracing through the residual stream
-- evidence: ch17 (`conv1d_1`, wt 0.79, spec 99) tops `add_1`–`add_8`; recoded into ch50 @ `add_9`; ablating ch17 collapses `add_7:ch17` ~100% and `add_9:ch50` ~85%. ch8/ch33 minor; ch23 is a weight look-alike (spec ~55, weakly causal). `results/tier2/old_all64_causal.csv`, `tier2_old_1..2` notebooks
-- controls: all-64 causal scan; ch23 as negative control
-- builds on: F-007
-- caveats: legacy checkpoint (loaded via `load_model_compat`)
-
-### F-012 — Weight-matching and activation-specificity flag channels that turn out to be causally irrelevant, so only ablation identifies the true OCT4 circuit.
-- **TL;DR:** ch57 scores high on every static metric (consensus/weight/specificity) yet is causally dead; the real linchpin ch8 (wt 0.60) is missed by weights and caught only by activation/z-score.
-- status: supported (cross-cutting methodological finding)
-- date: 2026-11-11
-- model/head/fold: new + old OCT4
-- method + citation: compare 6-method consensus / weight-match / specificity rankings against causal ablation
-- evidence: ch57 (6-method consensus, 88th-pct specific, weight rank 7/8) has zero causal effect even conditionally; ch8 (the causal linchpin) is under-rated by weights (wt 0.60, not an FDR detector) and caught only by activation/z-score. `frac_removed` can exceed 1 because the net motif gain is small and channels oppose each other (non-additive). `results/oct4_channel_metric_consensus/`, `results/tier2/`
-- controls: consensus/weight channels used as negative causal controls
-- builds on: F-010, F-011
-- caveats: —
-
-### F-013 — Tier-2 ablations characterize how OCT4 channels combine — joint vs additive effects, pairwise redundancy, conditional necessity, detect-then-integrate, and suppressive channels — beyond single-channel effects.
-- **TL;DR:** multi-channel joint/conditional/redundancy/suppressor ablations of the OCT4 committee — specific per-channel numbers pending my read of executed cells.
-- status: pending run (executed cells not yet read for numeric takeaways)
-- date: 2026-11-11
-- model/head/fold: new (+ old) OCT4; counts
-- method + citation: multi-channel joint/conditional GC-background mean-ablation (`tier2_ablation.py`)
-- evidence: `results/tier2/` — `t2_1_joint_vs_additive.png`, `t2_2_pairwise_redundancy.png`, `t2_3_conditional_necessity.png`, `t2_4_detect_then_integrate.png`, `t3_suppressors_scatter.png`; notebooks `tier2_1..4`, `tier2_old_1..2`, `tier2_suppressive_channels`, `tier2_repressor_conditionality`
-- controls: additive baseline; pairwise vs single
-- builds on: F-010, F-011
-- caveats: per-notebook numeric claims pending my read of executed cells
-
 ---
 
-## Theme C — Single-task MYC depth-of-representation
+## New MYC model (single-task, ENCSR000DLZ fold_0)
 
 ### F-014 — In the MYC model the first convolution encodes only input sequence and the deepest blocks encode almost entirely the output profile, with the population handing off around block 3–4.
 - **TL;DR:** `main_conv_0` = 64/64 sequence neurons, `main_dil_conv_8` = 64/64 profile neurons; the population flips to profile-majority around `main_add_3_relu` (32 profile / 23 seq).
@@ -222,6 +279,17 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - controls: see F-020..F-026
 - builds on: F-014, F-015, F-016
 - caveats: superseded by the per-notebook split below
+
+### F-019 — Planned: a prior-free causal search for which channel groups carry the motif signal at each layer, and whether the carrier set relays or persists across depth.
+- **TL;DR:** planned prior-free forward-selection channel-group ablation per layer (readout = internal motif response at `main_add_8_relu`) — not yet run.
+- status: pending run
+- date: 2026-12-07
+- model/head/fold: MYC fold_0 + new OCT4; readout = internal motif response surviving to `main_add_8_relu` (NOT the saturated counts scalar)
+- method + citation: forward-selection channel-group ablation until destruction saturates (~95%), with whole-layer ablation as the redundancy upper bound; report the saturation curve. Same engine as `run_block_ablation` / `tier2_ablation.py`
+- evidence: plan only (memory `carrier-group-investigation-plan`); supersedes the committee-prior run `run_myc_committee_integrator.py` / `results/myc_committee_integrator/`, which assumed the committee = {53,56,46}
+- controls: whole-layer ablation; per-layer single-channel scan
+- builds on: F-010, F-014
+- caveats: greedy forward selection can overcount a truly-minimal set under heavy redundancy (true minimal = combinatorial)
 
 ### F-020 — Apart from the first convolution, the MYC motif is represented redundantly across many channels and blocks, so removing any single one barely dents it.
 - **TL;DR:** only `main_conv_0` ablation collapses all 26 readouts; per-neuron max influence is small and decays (conv_0 +0.52 → dil_conv_6+ ≤0.14, layer mean ≈ +0.01).
@@ -299,21 +367,6 @@ Incomplete follow-ups flagged below (`pending run` / `caveats`) are tracked in `
 - controls: bottom-5 and random-5 neuron groups at each layer; block-7 vs block-8 contrast
 - builds on: F-014, F-025
 - caveats: decodability ≠ usage — representation peak (block 7) ≠ causal readout (block 8); counts_removed_frac unreliable under mean-ablation (read profile change); partially completes the TODO "causal ablation of F-014 neurons" (done at add_8_relu + conv_0; the block-7 profile-subspace patch in TODO is still open)
-
----
-
-## Planned / not yet run
-
-### F-019 — Planned: a prior-free causal search for which channel groups carry the motif signal at each layer, and whether the carrier set relays or persists across depth.
-- **TL;DR:** planned prior-free forward-selection channel-group ablation per layer (readout = internal motif response at `main_add_8_relu`) — not yet run.
-- status: pending run
-- date: 2026-12-07
-- model/head/fold: MYC fold_0 + new OCT4; readout = internal motif response surviving to `main_add_8_relu` (NOT the saturated counts scalar)
-- method + citation: forward-selection channel-group ablation until destruction saturates (~95%), with whole-layer ablation as the redundancy upper bound; report the saturation curve. Same engine as `run_block_ablation` / `tier2_ablation.py`
-- evidence: plan only (memory `carrier-group-investigation-plan`); supersedes the committee-prior run `run_myc_committee_integrator.py` / `results/myc_committee_integrator/`, which assumed the committee = {53,56,46}
-- controls: whole-layer ablation; per-layer single-channel scan
-- builds on: F-010, F-014
-- caveats: greedy forward selection can overcount a truly-minimal set under heavy redundancy (true minimal = combinatorial)
 
 ### F-027 — A per-neuron within-pair invariance screen identifies individual MYC neurons that are sequence-invariant but profile-sensitive, independently corroborating the F-014 "profile neurons" and shortlisting channels for the causal test.
 - **TL;DR:** per-neuron invariance score rises `main_conv_0` +0.053 → `main_dil_conv_7` +0.213 (all 64 channels positive); `main_add_8_relu` bimodal — specific FDR-significant neurons pending my read of the full null/FDR run.
